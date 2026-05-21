@@ -7,183 +7,80 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   :root {
-    --bg-primary: #ffffff;
-    --bg-secondary: #f5f4f0;
-    --bg-tertiary: #eeede9;
-    --text-primary: #1a1a18;
-    --text-secondary: #5f5e5a;
-    --border: rgba(0,0,0,0.12);
-    --border-strong: rgba(0,0,0,0.22);
-    --radius-md: 8px;
-    --radius-lg: 12px;
-    --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --bg-primary:#ffffff; --bg-secondary:#f5f4f0; --bg-tertiary:#eeede9;
+    --text-primary:#1a1a18; --text-secondary:#5f5e5a;
+    --border:rgba(0,0,0,0.12); --border-strong:rgba(0,0,0,0.22);
+    --radius-md:8px; --radius-lg:12px;
+    --font:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
   }
-
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg-primary: #1e1e1c;
-      --bg-secondary: #2a2a27;
-      --bg-tertiary: #242422;
-      --text-primary: #f0efe9;
-      --text-secondary: #a8a79f;
-      --border: rgba(255,255,255,0.1);
-      --border-strong: rgba(255,255,255,0.2);
-    }
+  @media (prefers-color-scheme:dark) {
+    :root { --bg-primary:#1e1e1c; --bg-secondary:#2a2a27; --bg-tertiary:#242422; --text-primary:#f0efe9; --text-secondary:#a8a79f; --border:rgba(255,255,255,0.1); --border-strong:rgba(255,255,255,0.2); }
   }
+  body { font-family:var(--font); background:var(--bg-tertiary); color:var(--text-primary); min-height:100vh; }
+  .page { max-width:1100px; margin:0 auto; padding:1.5rem 1.5rem 3rem; }
 
-  body {
-    font-family: var(--font);
-    background: var(--bg-tertiary);
-    color: var(--text-primary);
-    min-height: 100vh;
-    padding: 0;
-  }
+  .top-bar { display:flex; align-items:center; gap:14px; padding-bottom:1.25rem; border-bottom:0.5px solid var(--border); margin-bottom:1.25rem; flex-wrap:wrap; }
+  .logo-badge { width:44px; height:44px; border-radius:50%; background:#F5C400; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .dash-title { font-size:18px; font-weight:600; color:var(--text-primary); }
+  .dash-sub { font-size:13px; color:var(--text-secondary); margin-top:2px; }
 
-  .page { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1.5rem 3rem; }
-
-  .top-bar {
-    display: flex; align-items: center; gap: 14px;
-    padding-bottom: 1.25rem;
-    border-bottom: 0.5px solid var(--border);
-    margin-bottom: 1.5rem;
-    flex-wrap: wrap;
-  }
-
-  .logo-badge {
-    width: 44px; height: 44px; border-radius: 50%;
-    background: #F5C400;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .dash-title { font-size: 18px; font-weight: 600; color: var(--text-primary); }
-  .dash-sub { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
-
-  .filter-wrap {
-    margin-left: auto; display: flex; align-items: center; gap: 8px;
-  }
-  .filter-label { font-size: 13px; color: var(--text-secondary); }
+  .filters-bar { display:flex; align-items:center; gap:8px; margin-left:auto; flex-wrap:wrap; }
+  .filter-group { display:flex; align-items:center; gap:6px; }
+  .filter-label { font-size:12px; color:var(--text-secondary); white-space:nowrap; }
+  .filter-divider { width:0.5px; height:22px; background:var(--border-strong); }
 
   select {
-    font-family: var(--font);
-    font-size: 13px;
-    color: var(--text-primary);
-    background: var(--bg-primary);
-    border: 0.5px solid var(--border-strong);
-    border-radius: var(--radius-md);
-    padding: 6px 12px;
-    cursor: pointer;
-    outline: none;
-    appearance: none;
-    -webkit-appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 10px center;
-    padding-right: 28px;
-    transition: border-color .15s;
+    font-family:var(--font); font-size:13px; color:var(--text-primary);
+    background:var(--bg-primary); border:0.5px solid var(--border-strong);
+    border-radius:var(--radius-md); padding:6px 26px 6px 10px; cursor:pointer;
+    outline:none; appearance:none; -webkit-appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 8px center;
   }
-  select:hover { border-color: var(--border-strong); }
-  select:focus { box-shadow: 0 0 0 2px rgba(55,138,221,0.25); border-color: #378ADD; }
+  select:focus { box-shadow:0 0 0 2px rgba(55,138,221,0.25); border-color:#378ADD; }
 
-  .selected-header {
-    display: flex; align-items: center; gap: 12px;
-    padding: 14px 16px;
-    background: var(--bg-primary);
-    border: 0.5px solid var(--border);
-    border-radius: var(--radius-lg);
-    margin-bottom: 1.25rem;
-  }
+  .pills { display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:1rem; }
+  .pill { display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:500; padding:3px 10px; border-radius:20px; border:0.5px solid var(--border-strong); background:var(--bg-primary); color:var(--text-secondary); }
+  .pill.on { background:#E6F1FB; color:#0C447C; border-color:#B5D4F4; }
+  .pill-dot { width:6px; height:6px; border-radius:50%; background:currentColor; opacity:.55; }
 
-  .avatar {
-    width: 36px; height: 36px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 12px; font-weight: 600; flex-shrink: 0;
-  }
+  .sel-header { display:flex; align-items:center; gap:12px; padding:14px 16px; background:var(--bg-primary); border:0.5px solid var(--border); border-radius:var(--radius-lg); margin-bottom:1.25rem; }
+  .avatar { width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:600; flex-shrink:0; }
+  .sel-name { font-size:15px; font-weight:600; color:var(--text-primary); }
+  .sel-sub { font-size:12px; color:var(--text-secondary); margin-top:2px; }
 
-  .sel-name { font-size: 15px; font-weight: 600; color: var(--text-primary); }
-  .sel-sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+  .section-label { font-size:11px; font-weight:600; letter-spacing:.06em; color:var(--text-secondary); text-transform:uppercase; margin-bottom:10px; margin-top:1.5rem; }
 
-  .section-label {
-    font-size: 11px; font-weight: 600; letter-spacing: .06em;
-    color: var(--text-secondary); text-transform: uppercase;
-    margin-bottom: 10px; margin-top: 1.5rem;
-  }
+  .kpi-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:10px; }
+  @media (max-width:700px) { .kpi-grid{grid-template-columns:repeat(2,1fr);} .charts-row{grid-template-columns:1fr;} }
+  .kpi { background:var(--bg-secondary); border-radius:var(--radius-md); padding:14px 16px; }
+  .kpi-lbl { font-size:11px; color:var(--text-secondary); margin-bottom:6px; }
+  .kpi-val { font-size:22px; font-weight:600; color:var(--text-primary); line-height:1; }
+  .kpi-sub { font-size:11px; color:var(--text-secondary); margin-top:4px; }
 
-  .kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
-    margin-bottom: 10px;
-  }
+  .badge { display:inline-block; font-size:11px; padding:2px 8px; border-radius:20px; font-weight:600; }
+  .b-green{background:#EAF3DE;color:#27500A;} .b-blue{background:#E6F1FB;color:#0C447C;}
+  .b-amber{background:#FAEEDA;color:#633806;} .b-red{background:#FCEBEB;color:#791F1F;}
+  .b-teal{background:#E1F5EE;color:#04342C;} .b-purple{background:#EEEDFE;color:#26215C;}
+  .b-gray{background:#F1EFE8;color:#444441;}
 
-  @media (max-width: 700px) {
-    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-    .charts-row { grid-template-columns: 1fr; }
-  }
+  .charts-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
+  .chart-card { background:var(--bg-primary); border:0.5px solid var(--border); border-radius:var(--radius-lg); padding:16px; }
+  .chart-ttl { font-size:13px; font-weight:600; color:var(--text-primary); margin-bottom:10px; }
+  .legend { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; font-size:11px; color:var(--text-secondary); }
+  .legend span { display:flex; align-items:center; gap:4px; }
+  .lsq { width:9px; height:9px; border-radius:2px; flex-shrink:0; }
 
-  .kpi {
-    background: var(--bg-secondary);
-    border-radius: var(--radius-md);
-    padding: 14px 16px;
-  }
-  .kpi-lbl {
-    font-size: 11px; color: var(--text-secondary);
-    display: flex; align-items: center; gap: 5px;
-    margin-bottom: 6px;
-  }
-  .kpi-val { font-size: 22px; font-weight: 600; color: var(--text-primary); line-height: 1; }
-  .kpi-sub { font-size: 11px; color: var(--text-secondary); margin-top: 4px; }
+  .rank-row { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:0.5px solid var(--border); }
+  .rank-row:last-child { border-bottom:none; }
+  .rank-name { font-size:12px; font-weight:500; color:var(--text-primary); width:130px; flex-shrink:0; }
+  .bar-track { flex:1; background:var(--bg-secondary); border-radius:3px; height:7px; }
+  .bar-fill { height:7px; border-radius:3px; transition:width .5s ease; }
+  .rank-val { font-size:11px; color:var(--text-secondary); width:65px; text-align:right; flex-shrink:0; }
 
-  .badge {
-    display: inline-block; font-size: 11px;
-    padding: 2px 8px; border-radius: 20px; font-weight: 600;
-  }
-  .b-green  { background: #EAF3DE; color: #27500A; }
-  .b-blue   { background: #E6F1FB; color: #0C447C; }
-  .b-amber  { background: #FAEEDA; color: #633806; }
-  .b-red    { background: #FCEBEB; color: #791F1F; }
-  .b-gray   { background: #F1EFE8; color: #444441; }
-
-  .charts-row {
-    display: grid; grid-template-columns: 1fr 1fr;
-    gap: 14px; margin-bottom: 14px;
-  }
-
-  .chart-card {
-    background: var(--bg-primary);
-    border: 0.5px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 16px;
-  }
-
-  .chart-ttl { font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 10px; }
-
-  .legend {
-    display: flex; flex-wrap: wrap; gap: 8px;
-    margin-bottom: 10px; font-size: 11px; color: var(--text-secondary);
-  }
-  .legend span { display: flex; align-items: center; gap: 4px; }
-  .lsq { width: 9px; height: 9px; border-radius: 2px; flex-shrink: 0; }
-
-  .rank-row {
-    display: flex; align-items: center; gap: 10px;
-    padding: 8px 0;
-    border-bottom: 0.5px solid var(--border);
-  }
-  .rank-row:last-child { border-bottom: none; }
-  .rank-name { font-size: 12px; font-weight: 500; color: var(--text-primary); width: 130px; flex-shrink: 0; }
-  .bar-track { flex: 1; background: var(--bg-secondary); border-radius: 3px; height: 7px; }
-  .bar-fill { height: 7px; border-radius: 3px; transition: width .5s ease; }
-  .rank-val { font-size: 11px; color: var(--text-secondary); width: 65px; text-align: right; flex-shrink: 0; }
-
-  .footer {
-    margin-top: 2rem; padding-top: 1rem;
-    border-top: 0.5px solid var(--border);
-    font-size: 11px; color: var(--text-secondary);
-    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;
-  }
+  .empty { text-align:center; padding:3rem 1rem; color:var(--text-secondary); font-size:14px; grid-column:1/-1; }
+  .footer { margin-top:2rem; padding-top:1rem; border-top:0.5px solid var(--border); font-size:11px; color:var(--text-secondary); display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; }
 </style>
 </head>
 <body>
@@ -198,25 +95,75 @@
     </div>
     <div>
       <div class="dash-title">PLJ Carpentry — Dashboard de Vendas 2026</div>
-      <div class="dash-sub" id="dash-period">Todos os vendedores · 779 registros · Cape Cod, MA</div>
+      <div class="dash-sub" id="dash-period">Todos os status · Todos os vendedores · Cape Cod, MA</div>
     </div>
-    <div class="filter-wrap">
-      <span class="filter-label">Vendedor</span>
-      <select id="repSelect">
-        <option value="all">Todos os vendedores</option>
-        <option value="Anthony Neto">Anthony Neto</option>
-        <option value="Lincoln Braga">Lincoln Braga</option>
-        <option value="Allan Araujo">Allan Araujo</option>
-        <option value="Rob Dunphy">Rob Dunphy</option>
-        <option value="Jamie Cooper">Jamie Cooper</option>
-        <option value="Roberto Carvalho">Roberto Carvalho</option>
-        <option value="Mack Bordim">Mack Bordim</option>
-        <option value="Gabriel Meira">Gabriel Meira</option>
-      </select>
+    <div class="filters-bar">
+      <div class="filter-group">
+        <span class="filter-label">Status</span>
+        <select id="stSelect">
+          <option value="all">Todos os status</option>
+          <optgroup label="── Ativos / Pipeline ──">
+            <option value="Lead">Lead</option>
+            <option value="Contacted">Contacted</option>
+            <option value="Qualified">Qualified</option>
+            <option value="Appointment Scheduled">Appointment Scheduled</option>
+            <option value="Reschedule">Reschedule</option>
+            <option value="Need Estimate">Need Estimate</option>
+            <option value="Estimate Sent / Follow up">Estimate Sent / Follow up</option>
+            <option value="Auto Estimate Follow Up">Auto Estimate Follow Up</option>
+            <option value="Hot Deal">Hot Deal</option>
+            <option value="Negotiation">Negotiation</option>
+          </optgroup>
+          <optgroup label="── Em produção ──">
+            <option value="Scheduled">Scheduled</option>
+            <option value="Ready Schedule">Ready Schedule</option>
+            <option value="Pull Express Permit">Pull Express Permit</option>
+            <option value="Pull Full Permit">Pull Full Permit</option>
+            <option value="Pull Full/Express">Pull Full/Express</option>
+            <option value="Permit Progress">Permit Progress</option>
+            <option value="Need Plot Plan">Need Plot Plan</option>
+            <option value="Historico Review">Historico Review</option>
+            <option value="Job in Progress">Job in Progress</option>
+          </optgroup>
+          <optgroup label="── Contas a receber ──">
+            <option value="Down Payment">Down Payment</option>
+            <option value="Invoice Sent">Invoice Sent</option>
+            <option value="Final Payment">Final Payment</option>
+            <option value="Signed Contract">Signed Contract</option>
+          </optgroup>
+          <optgroup label="── Fechados ──">
+            <option value="Paid & Closed">Paid &amp; Closed</option>
+            <option value="Job Completed">Job Completed</option>
+          </optgroup>
+          <optgroup label="── Perdidos / Inválidos ──">
+            <option value="Lost">Lost</option>
+            <option value="Invalid / Spam">Invalid / Spam</option>
+            <option value="Never Replied">Never Replied</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="filter-divider"></div>
+      <div class="filter-group">
+        <span class="filter-label">Vendedor</span>
+        <select id="repSelect">
+          <option value="all">Todos</option>
+          <option value="Rob Dunphy">Rob Dunphy</option>
+          <option value="Allan Araujo">Allan Araujo</option>
+          <option value="Lincoln Braga">Lincoln Braga</option>
+          <option value="Anthony Neto">Anthony Neto</option>
+          <option value="Jamie Cooper">Jamie Cooper</option>
+          <option value="Mack Bordim">Mack Bordim</option>
+          <option value="Sidney Cutrim">Sidney Cutrim</option>
+          <option value="Gabriel Meira">Gabriel Meira</option>
+          <option value="Roberto Carvalho">Roberto Carvalho</option>
+        </select>
+      </div>
     </div>
   </div>
 
-  <div id="selected-header" class="selected-header" style="display:none">
+  <div class="pills" id="pills"></div>
+
+  <div id="sel-header" class="sel-header" style="display:none">
     <div class="avatar" id="sel-avatar"></div>
     <div>
       <div class="sel-name" id="sel-name"></div>
@@ -225,200 +172,250 @@
     <div style="margin-left:auto" id="sel-badge"></div>
   </div>
 
-  <div class="section-label">KPIs Gerais</div>
+  <div class="section-label">KPIs</div>
   <div class="kpi-grid" id="kpiGrid"></div>
 
   <div class="section-label">Distribuição de leads</div>
   <div class="charts-row">
     <div class="chart-card">
-      <div class="chart-ttl">Status dos leads</div>
-      <div class="legend" id="statusLeg"></div>
+      <div class="chart-ttl">Stage (funil)</div>
+      <div class="legend" id="stageLeg"></div>
       <div style="position:relative;width:100%;height:220px">
-        <canvas id="c1" role="img" aria-label="Distribuição de status dos leads">Gráfico de status dos leads.</canvas>
+        <canvas id="c1" role="img" aria-label="Distribuição por stage">Stage dos leads.</canvas>
       </div>
     </div>
     <div class="chart-card">
       <div class="chart-ttl">Fonte de aquisição</div>
       <div class="legend" id="sourceLeg"></div>
       <div style="position:relative;width:100%;height:220px">
-        <canvas id="c2" role="img" aria-label="Fonte de aquisição dos leads">Gráfico de fontes de leads.</canvas>
+        <canvas id="c2" role="img" aria-label="Fontes de leads">Fontes.</canvas>
       </div>
     </div>
   </div>
 
-  <div class="section-label" id="rankSectionLabel">Pipeline por vendedor</div>
+  <div class="section-label" id="rankLabel">Pipeline por vendedor</div>
   <div class="chart-card">
-    <div class="chart-ttl" id="rankTitle">Ranking de pipeline</div>
+    <div class="chart-ttl" id="rankTitle">Ranking</div>
     <div id="rankBars"></div>
   </div>
 
   <div class="footer">
-    <span>PLJ Carpentry · Cape Cod, MA · Dados: Jan–Abr 2026</span>
-    <span>Gerado em <span id="gen-date"></span></span>
+    <span>PLJ Carpentry · Cape Cod, MA · Dados: 2026 · v2</span>
+    <span>Atualizado em <span id="gen-date"></span></span>
   </div>
-
 </div>
 
 <script>
 document.getElementById('gen-date').textContent = new Date().toLocaleDateString('pt-BR');
 
-const ALL = {
-  'Anthony Neto':     {leads:146,pipeline:3341350,won:10,wonVal:37580,lost:47,conv:6.8,inprod:251950,ticketAvg:22886,
-    sources:{Unknown:42,'facebook-ads':38,'google-ads':29,gmb:12,"Angi's List":4,Referral:3,other:18},
-    statuses:{Lost:47,'Estimate Sent / Follow up':35,'Appointment Scheduled':28,Reschedule:10,'Paid & Closed':10,'Hot Deal':8,Negotiation:6,other:2}},
-  'Lincoln Braga':    {leads:140,pipeline:3207261,won:5,wonVal:20050,lost:59,conv:3.6,inprod:240296,ticketAvg:22909,
-    sources:{Unknown:38,'facebook-ads':42,'google-ads':32,gmb:6,Referral:2,other:20},
-    statuses:{Lost:59,'Estimate Sent / Follow up':30,'Appointment Scheduled':24,Reschedule:8,'Paid & Closed':5,Negotiation:8,other:6}},
-  'Allan Araujo':     {leads:143,pipeline:2757576,won:5,wonVal:9100,lost:48,conv:3.5,inprod:371574,ticketAvg:19284,
-    sources:{Unknown:52,'facebook-ads':35,'google-ads':28,gmb:9,Referral:4,other:15},
-    statuses:{Lost:48,'Estimate Sent / Follow up':28,'Appointment Scheduled':35,Reschedule:7,'Paid & Closed':5,'Down Payment':5,other:15}},
-  'Rob Dunphy':       {leads:147,pipeline:2568029,won:9,wonVal:129385,lost:34,conv:6.1,inprod:215895,ticketAvg:17470,
-    sources:{Unknown:55,'facebook-ads':30,'google-ads':28,gmb:14,other:20},
-    statuses:{Lost:34,'Estimate Sent / Follow up':38,'Appointment Scheduled':34,Reschedule:12,'Signed Contract':5,'Paid & Closed':9,other:15}},
-  'Jamie Cooper':     {leads:108,pipeline:2058908,won:1,wonVal:7500,lost:31,conv:0.9,inprod:0,ticketAvg:19064,
-    sources:{Unknown:28,'facebook-ads':36,'google-ads':22,gmb:5,igbio:3,other:14},
-    statuses:{Lost:31,'Estimate Sent / Follow up':22,'Appointment Scheduled':33,Reschedule:7,'Paid & Closed':1,Negotiation:4,other:10}},
-  'Roberto Carvalho': {leads:51,pipeline:1532620,won:7,wonVal:49100,lost:15,conv:13.7,inprod:22350,ticketAvg:30051,
-    sources:{Unknown:22,'facebook-ads':12,'google-ads':8,gmb:4,'Old Customer':2,Referral:1,igbio:2},
-    statuses:{Lost:15,'Estimate Sent / Follow up':18,Reschedule:5,'Paid & Closed':7,Negotiation:3,other:3}},
-  'Mack Bordim':      {leads:27,pipeline:543286,won:0,wonVal:0,lost:2,conv:0,inprod:0,ticketAvg:20121,
-    sources:{Unknown:9,'facebook-ads':7,'google-ads':6,gmb:2,seo:1,other:2},
-    statuses:{Lost:2,'Estimate Sent / Follow up':10,'Appointment Scheduled':9,Reschedule:3,Lead:2,other:1}},
-  'Gabriel Meira':    {leads:13,pipeline:227220,won:0,wonVal:0,lost:0,conv:0,inprod:15500,ticketAvg:17478,
-    sources:{Unknown:5,'facebook-ads':5,'google-ads':3},
-    statuses:{'Estimate Sent / Follow up':6,'Appointment Scheduled':4,'Need Estimate':2,Scheduled:1}},
+/* ── STATUS COLOR MAP ── */
+const SC = {"Lost":"#E24B4A","Estimate Sent / Follow up":"#378ADD","Appointment Scheduled":"#1D9E75","Reschedule":"#EF9F27","Paid & Closed":"#639922","Hot Deal":"#D4537E","Negotiation":"#7F77DD","Down Payment":"#BA7517","Signed Contract":"#0F6E56","Invoice Sent":"#185FA5","Permit Progress":"#3B6D11","Scheduled":"#534AB7","Auto Estimate Follow Up":"#B4B2A9","Ready Schedule":"#5DCAA5","Pull Full Permit":"#F09975","Pull Express Permit":"#ED93B1","Need Estimate":"#888780","Job in Progress":"#3C3489","Lead":"#5F5E5A","Contacted":"#97C459","Qualified":"#EF9F27","Job Completed":"#27500A","Final Payment":"#1D9E75","Invalid / Spam":"#888780","Never Replied":"#D3D1C7","Need Plot Plan":"#7F77DD","Pull Full/Express":"#BA7517","Historico Review":"#F09975","Sold":"#639922","Accounts Receivable":"#185FA5","Completed":"#639922","Estimating":"#378ADD","In Production":"#1D9E75","other":"#D3D1C7"};
+const SRC = {"Unknown":"#888780","facebook-ads":"#378ADD","google-ads":"#E24B4A","gmb":"#1D9E75","Angi's List":"#EF9F27","Referral":"#7F77DD","Old Customer":"#D4537E","igbio":"#BA7517","google":"#185FA5","Facebook":"#534AB7","seo":"#639922","Web Search":"#5DCAA5","Vehicle Wrap":"#F09975","PLJ Web Site":"#1D9E75","fb":"#0C447C","Valpak":"#97C459","facebook-forms-nativo":"#ED93B1","other":"#B4B2A9"};
+const AV = {"Anthony Neto":["#E6F1FB","#0C447C"],"Lincoln Braga":["#EAF3DE","#27500A"],"Allan Araujo":["#FAEEDA","#633806"],"Rob Dunphy":["#FCEBEB","#791F1F"],"Jamie Cooper":["#EEEDFE","#26215C"],"Roberto Carvalho":["#E1F5EE","#04342C"],"Mack Bordim":["#FBEAF0","#4B1528"],"Gabriel Meira":["#FAECE7","#4A1B0C"],"Sidney Cutrim":["#EAF3DE","#3B6D11"]};
+
+/* ── PER-STATUS DATA ── */
+const SD = {
+  "Lost":{leads:504,pipeline:10421624,inprod:0,ticketAvg:26451,sources:{"Unknown":179,"facebook-ads":153,"google-ads":103,"gmb":20,"Angi's List":18,"google":12,"Referral":6,"Old Customer":4},stages:{"Lost":504},reps:{"Jamie Cooper":{leads:65,pipeline:1285078,inprod:0,ticketAvg:29206},"Allan Araujo":{leads:87,pipeline:1455670,inprod:0,ticketAvg:20218},"Lincoln Braga":{leads:111,pipeline:2602455,inprod:0,ticketAvg:25767},"Rob Dunphy":{leads:90,pipeline:1750007,inprod:0,ticketAvg:24648},"Anthony Neto":{leads:126,pipeline:3018390,inprod:0,ticketAvg:34300},"Mack Bordim":{leads:14,pipeline:205124,inprod:0,ticketAvg:18648},"Gabriel Meira":{leads:5,pipeline:57250,inprod:0,ticketAvg:19083},"Roberto Carvalho":{leads:3,pipeline:40650,inprod:0,ticketAvg:13550}}},
+  "Estimate Sent / Follow up":{leads:182,pipeline:5846277,inprod:0,ticketAvg:32661,sources:{"Unknown":77,"facebook-ads":43,"google-ads":29,"gmb":11,"google":6,"Angi's List":4,"Facebook":4,"igbio":3},stages:{"Estimating":182},reps:{"Lincoln Braga":{leads:30,pipeline:893795,inprod:0,ticketAvg:29793},"Rob Dunphy":{leads:47,pipeline:794670,inprod:0,ticketAvg:17659},"Allan Araujo":{leads:30,pipeline:1153400,inprod:0,ticketAvg:38447},"Mack Bordim":{leads:21,pipeline:644820,inprod:0,ticketAvg:30706},"Sidney Cutrim":{leads:17,pipeline:528872,inprod:0,ticketAvg:31110},"Jamie Cooper":{leads:35,pipeline:1685720,inprod:0,ticketAvg:49580},"Anthony Neto":{leads:2,pipeline:145000,inprod:0,ticketAvg:72500}}},
+  "Appointment Scheduled":{leads:101,pipeline:158590,inprod:0,ticketAvg:19824,sources:{"Unknown":32,"facebook-ads":17,"google-ads":12,"Angi's List":11,"google":11,"gmb":8,"Referral":3,"Old Customer":2},stages:{"Estimating":101},reps:{"Jamie Cooper":{leads:47,pipeline:104950,inprod:0,ticketAvg:26238},"Mack Bordim":{leads:10,pipeline:0,inprod:0,ticketAvg:0},"Allan Araujo":{leads:21,pipeline:45900,inprod:0,ticketAvg:15300},"Lincoln Braga":{leads:6,pipeline:0,inprod:0,ticketAvg:0},"Rob Dunphy":{leads:15,pipeline:7740,inprod:0,ticketAvg:7740},"Anthony Neto":{leads:2,pipeline:0,inprod:0,ticketAvg:0}}},
+  "Paid & Closed":{leads:43,pipeline:247265,inprod:0,ticketAvg:5750,sources:{"Unknown":28,"google-ads":6,"facebook-ads":6,"gmb":1,"PLJ Web Site":1,"Old Customer":1},stages:{"Completed":43},reps:{"Rob Dunphy":{leads:13,pipeline:138735,inprod:0,ticketAvg:10672},"Jamie Cooper":{leads:3,pipeline:11700,inprod:0,ticketAvg:3900},"Lincoln Braga":{leads:8,pipeline:25150,inprod:0,ticketAvg:3144},"Allan Araujo":{leads:7,pipeline:13800,inprod:0,ticketAvg:1971},"Anthony Neto":{leads:9,pipeline:22330,inprod:0,ticketAvg:2481},"Roberto Carvalho":{leads:3,pipeline:35550,inprod:0,ticketAvg:11850}}},
+  "Negotiation":{leads:41,pipeline:1520131,inprod:0,ticketAvg:37076,sources:{"Unknown":13,"facebook-ads":13,"google-ads":10,"Angi's List":3,"google":1,"facebook-forms-nativo":1},stages:{"Estimating":41},reps:{"Mack Bordim":{leads:25,pipeline:1092356,inprod:0,ticketAvg:43694},"Anthony Neto":{leads:2,pipeline:50300,inprod:0,ticketAvg:25150},"Allan Araujo":{leads:13,pipeline:344825,inprod:0,ticketAvg:26525},"Jamie Cooper":{leads:1,pipeline:32650,inprod:0,ticketAvg:32650}}},
+  "Reschedule":{leads:38,pipeline:1174193,inprod:0,ticketAvg:39140,sources:{"Unknown":11,"facebook-ads":11,"google-ads":10,"Angi's List":4,"gmb":2},stages:{"Lead":38},reps:{"Allan Araujo":{leads:4,pipeline:4700,inprod:0,ticketAvg:4700},"Jamie Cooper":{leads:7,pipeline:247995,inprod:0,ticketAvg:61999},"Rob Dunphy":{leads:14,pipeline:353298,inprod:0,ticketAvg:27177},"Anthony Neto":{leads:11,pipeline:551300,inprod:0,ticketAvg:50118},"Mack Bordim":{leads:1,pipeline:0,inprod:0,ticketAvg:0}}},
+  "Scheduled":{leads:35,pipeline:669916,inprod:669916,ticketAvg:19140,sources:{"Unknown":21,"google-ads":7,"facebook-ads":5,"Referral":1,"gmb":1},stages:{"In Production":35},reps:{"Lincoln Braga":{leads:10,pipeline:290786,inprod:290786,ticketAvg:29079},"Allan Araujo":{leads:5,pipeline:46900,inprod:46900,ticketAvg:9380},"Jamie Cooper":{leads:2,pipeline:11700,inprod:11700,ticketAvg:5850},"Gabriel Meira":{leads:2,pipeline:35780,inprod:35780,ticketAvg:17890},"Rob Dunphy":{leads:11,pipeline:185625,inprod:185625,ticketAvg:16875},"Mack Bordim":{leads:3,pipeline:27425,inprod:27425,ticketAvg:9142},"Anthony Neto":{leads:2,pipeline:71700,inprod:71700,ticketAvg:35850}}},
+  "Permit Progress":{leads:35,pipeline:868714,inprod:868714,ticketAvg:24820,sources:{"Unknown":25,"google-ads":6,"facebook-ads":2,"Angi's List":1,"Vehicle Wrap":1},stages:{"In Production":35},reps:{"Anthony Neto":{leads:3,pipeline:141620,inprod:141620,ticketAvg:47207},"Rob Dunphy":{leads:9,pipeline:137985,inprod:137985,ticketAvg:15332},"Gabriel Meira":{leads:4,pipeline:118835,inprod:118835,ticketAvg:29709},"Allan Araujo":{leads:11,pipeline:272750,inprod:272750,ticketAvg:24795},"Lincoln Braga":{leads:2,pipeline:37430,inprod:37430,ticketAvg:18715},"Mack Bordim":{leads:3,pipeline:68019,inprod:68019,ticketAvg:22673},"Jamie Cooper":{leads:3,pipeline:92075,inprod:92075,ticketAvg:30692}}},
+  "Hot Deal":{leads:33,pipeline:1406777,inprod:0,ticketAvg:42630,sources:{"Unknown":17,"facebook-ads":8,"google-ads":5,"Referral":1,"gmb":1,"google":1},stages:{"Estimating":33},reps:{"Mack Bordim":{leads:6,pipeline:210052,inprod:0,ticketAvg:35009},"Lincoln Braga":{leads:3,pipeline:125990,inprod:0,ticketAvg:41997},"Allan Araujo":{leads:14,pipeline:416050,inprod:0,ticketAvg:29718},"Anthony Neto":{leads:5,pipeline:381400,inprod:0,ticketAvg:76280},"Rob Dunphy":{leads:4,pipeline:98485,inprod:0,ticketAvg:24621},"Jamie Cooper":{leads:1,pipeline:174800,inprod:0,ticketAvg:174800}}},
+  "Invoice Sent":{leads:27,pipeline:358556,inprod:0,ticketAvg:13791,sources:{"Unknown":16,"google-ads":5,"google":2,"facebook-ads":2,"Web Search":1,"facebook-forms-nativo":1},stages:{"Accounts Receivable":27},reps:{"Jamie Cooper":{leads:3,pipeline:112300,inprod:0,ticketAvg:37433},"Allan Araujo":{leads:9,pipeline:97200,inprod:0,ticketAvg:10800},"Rob Dunphy":{leads:5,pipeline:39010,inprod:0,ticketAvg:7802},"Mack Bordim":{leads:5,pipeline:64046,inprod:0,ticketAvg:16012},"Lincoln Braga":{leads:2,pipeline:8000,inprod:0,ticketAvg:4000},"Anthony Neto":{leads:3,pipeline:38000,inprod:0,ticketAvg:12667}}},
+  "Auto Estimate Follow Up":{leads:21,pipeline:933996,inprod:0,ticketAvg:44476,sources:{"Unknown":8,"google-ads":6,"facebook-ads":5,"gmb":1,"igbio":1},stages:{"Estimating":21},reps:{"Mack Bordim":{leads:2,pipeline:78406,inprod:0,ticketAvg:39203},"Lincoln Braga":{leads:16,pipeline:787640,inprod:0,ticketAvg:49228},"Rob Dunphy":{leads:2,pipeline:20300,inprod:0,ticketAvg:10150},"Allan Araujo":{leads:1,pipeline:47650,inprod:0,ticketAvg:47650}}},
+  "Ready Schedule":{leads:18,pipeline:394148,inprod:394148,ticketAvg:21897,sources:{"Unknown":10,"google-ads":3,"gmb":1,"Referral":1,"facebook-ads":1,"igbio":1,"Angi's List":1},stages:{"In Production":18},reps:{"Rob Dunphy":{leads:10,pipeline:183995,inprod:183995,ticketAvg:18400},"Lincoln Braga":{leads:5,pipeline:131280,inprod:131280,ticketAvg:26256},"Jamie Cooper":{leads:1,pipeline:29950,inprod:29950,ticketAvg:29950},"Mack Bordim":{leads:1,pipeline:15700,inprod:15700,ticketAvg:15700},"Gabriel Meira":{leads:1,pipeline:33223,inprod:33223,ticketAvg:33223}}},
+  "Lead":{leads:12,pipeline:479800,inprod:0,ticketAvg:159933,sources:{"Unknown":8,"Valpak":1,"facebook-ads":1,"google-ads":1,"Angi's List":1},stages:{"Lead":12},reps:{"Allan Araujo":{leads:4,pipeline:0,inprod:0,ticketAvg:0},"Anthony Neto":{leads:3,pipeline:6800,inprod:0,ticketAvg:3400},"Mack Bordim":{leads:1,pipeline:0,inprod:0,ticketAvg:0},"Jamie Cooper":{leads:1,pipeline:0,inprod:0,ticketAvg:0},"Lincoln Braga":{leads:1,pipeline:473000,inprod:0,ticketAvg:473000},"Rob Dunphy":{leads:1,pipeline:0,inprod:0,ticketAvg:0}}},
+  "Down Payment":{leads:11,pipeline:194705,inprod:0,ticketAvg:17700,sources:{"Unknown":3,"google-ads":3,"gmb":2,"Angi's List":2,"Vehicle Wrap":1},stages:{"Accounts Receivable":11},reps:{"Rob Dunphy":{leads:2,pipeline:19685,inprod:0,ticketAvg:9842},"Allan Araujo":{leads:1,pipeline:75300,inprod:0,ticketAvg:75300},"Gabriel Meira":{leads:1,pipeline:3200,inprod:0,ticketAvg:3200},"Anthony Neto":{leads:4,pipeline:78800,inprod:0,ticketAvg:19700},"Lincoln Braga":{leads:1,pipeline:2220,inprod:0,ticketAvg:2220},"Jamie Cooper":{leads:2,pipeline:15500,inprod:0,ticketAvg:7750}}},
+  "Pull Full Permit":{leads:10,pipeline:283090,inprod:283090,ticketAvg:28309,sources:{"Unknown":6,"google-ads":4},stages:{"In Production":10},reps:{"Gabriel Meira":{leads:2,pipeline:45699,inprod:45699,ticketAvg:22850},"Rob Dunphy":{leads:1,pipeline:18000,inprod:18000,ticketAvg:18000},"Anthony Neto":{leads:3,pipeline:140000,inprod:140000,ticketAvg:46667},"Lincoln Braga":{leads:1,pipeline:30500,inprod:30500,ticketAvg:30500},"Allan Araujo":{leads:1,pipeline:19000,inprod:19000,ticketAvg:19000},"Mack Bordim":{leads:2,pipeline:29891,inprod:29891,ticketAvg:14946}}},
+  "Pull Express Permit":{leads:9,pipeline:263955,inprod:263955,ticketAvg:29328,sources:{"Unknown":6,"Facebook":1,"facebook-ads":1,"google-ads":1},stages:{"In Production":9},reps:{"Anthony Neto":{leads:1,pipeline:26400,inprod:26400,ticketAvg:26400},"Gabriel Meira":{leads:2,pipeline:8220,inprod:8220,ticketAvg:4110},"Allan Araujo":{leads:1,pipeline:52800,inprod:52800,ticketAvg:52800},"Jamie Cooper":{leads:1,pipeline:77850,inprod:77850,ticketAvg:77850},"Sidney Cutrim":{leads:1,pipeline:38360,inprod:38360,ticketAvg:38360},"Lincoln Braga":{leads:1,pipeline:22450,inprod:22450,ticketAvg:22450},"Rob Dunphy":{leads:2,pipeline:37875,inprod:37875,ticketAvg:18938}}},
+  "Need Estimate":{leads:6,pipeline:54400,inprod:0,ticketAvg:54400,sources:{"google-ads":3,"facebook-ads":2,"igbio":1},stages:{"Estimating":6},reps:{"Lincoln Braga":{leads:3,pipeline:54400,inprod:0,ticketAvg:54400},"Anthony Neto":{leads:1,pipeline:0,inprod:0,ticketAvg:0},"Jamie Cooper":{leads:1,pipeline:0,inprod:0,ticketAvg:0},"Sidney Cutrim":{leads:1,pipeline:0,inprod:0,ticketAvg:0}}},
+  "Contacted":{leads:3,pipeline:0,inprod:0,ticketAvg:0,sources:{"Unknown":2,"google-ads":1},stages:{"Lead":3},reps:{"Anthony Neto":{leads:2,pipeline:0,inprod:0,ticketAvg:0},"Lincoln Braga":{leads:1,pipeline:0,inprod:0,ticketAvg:0}}},
+  "Job in Progress":{leads:2,pipeline:39350,inprod:39350,ticketAvg:19675,sources:{"google-ads":1,"Unknown":1},stages:{"In Production":2},reps:{"Sidney Cutrim":{leads:1,pipeline:29900,inprod:29900,ticketAvg:29900},"Roberto Carvalho":{leads:1,pipeline:9450,inprod:9450,ticketAvg:9450}}},
+  "Qualified":{leads:2,pipeline:0,inprod:0,ticketAvg:0,sources:{"Unknown":1,"facebook-ads":1},stages:{"Lead":2},reps:{"Jamie Cooper":{leads:1,pipeline:0,inprod:0,ticketAvg:0},"Mack Bordim":{leads:1,pipeline:0,inprod:0,ticketAvg:0}}},
+  "Pull Full/Express":{leads:2,pipeline:147695,inprod:147695,ticketAvg:73848,sources:{"Unknown":1,"google-ads":1},stages:{"In Production":2},reps:{"Allan Araujo":{leads:1,pipeline:27400,inprod:27400,ticketAvg:27400},"Jamie Cooper":{leads:1,pipeline:120295,inprod:120295,ticketAvg:120295}}},
+  "Signed Contract":{leads:1,pipeline:2750,inprod:0,ticketAvg:2750,sources:{"Unknown":1},stages:{"Sold":1},reps:{"Rob Dunphy":{leads:1,pipeline:2750,inprod:0,ticketAvg:2750}}},
+  "Final Payment":{leads:1,pipeline:5000,inprod:0,ticketAvg:5000,sources:{"Unknown":1},stages:{"Accounts Receivable":1},reps:{"Allan Araujo":{leads:1,pipeline:5000,inprod:0,ticketAvg:5000}}},
+  "Job Completed":{leads:1,pipeline:6000,inprod:6000,ticketAvg:6000,sources:{"Unknown":1},stages:{"In Production":1},reps:{"Anthony Neto":{leads:1,pipeline:6000,inprod:6000,ticketAvg:6000}}},
+  "Invalid / Spam":{leads:1,pipeline:0,inprod:0,ticketAvg:0,sources:{"Unknown":1},stages:{"Lead":1},reps:{"Mack Bordim":{leads:1,pipeline:0,inprod:0,ticketAvg:0}}},
+  "Historico Review":{leads:1,pipeline:56500,inprod:56500,ticketAvg:56500,sources:{"google-ads":1},stages:{"In Production":1},reps:{"Allan Araujo":{leads:1,pipeline:56500,inprod:56500,ticketAvg:56500}}},
+  "Never Replied":{leads:1,pipeline:0,inprod:0,ticketAvg:0,sources:{"facebook-ads":1},stages:{"Lead":1},reps:{"Jamie Cooper":{leads:1,pipeline:0,inprod:0,ticketAvg:0}}},
+  "Need Plot Plan":{leads:1,pipeline:62450,inprod:62450,ticketAvg:62450,sources:{"Unknown":1},stages:{"In Production":1},reps:{"Anthony Neto":{leads:1,pipeline:62450,inprod:62450,ticketAvg:62450}}}
 };
 
-const TOTALS = {leads:779,pipeline:16236250,won:37,wonVal:252715,lost:236,conv:4.7,inprod:1117565,ticketAvg:20837};
+/* ── TOTALS (all status, all reps) ── */
+const TOTALS_ALL = {leads:1142,pipeline:25595882,inprod:2791818,ticketAvg:28252,sources:{"Unknown":470,"facebook-ads":272,"google-ads":218,"gmb":48,"Angi's List":45,"google":33,"Referral":14,"Old Customer":9},stages:{"Lost":504,"Estimating":384,"In Production":114,"Lead":57,"Completed":43,"Accounts Receivable":39,"Sold":1}};
 
-const STATUS_COLORS = {
-  'Lost':'#E24B4A','Estimate Sent / Follow up':'#378ADD','Appointment Scheduled':'#1D9E75',
-  'Reschedule':'#EF9F27','Paid & Closed':'#639922','Hot Deal':'#D4537E','Negotiation':'#7F77DD',
-  'Down Payment':'#BA7517','Signed Contract':'#0F6E56','Need Estimate':'#888780',
-  'Lead':'#5F5E5A','Scheduled':'#3C3489','other':'#B4B2A9'
-};
-const SOURCE_COLORS = {
-  'Unknown':'#888780','facebook-ads':'#378ADD','google-ads':'#E24B4A','gmb':'#1D9E75',
-  "Angi's List":'#EF9F27','Referral':'#7F77DD','Old Customer':'#D4537E',
-  'igbio':'#BA7517','seo':'#639922','other':'#B4B2A9'
-};
-const AVATAR_COLORS = {
-  'Anthony Neto':['#E6F1FB','#0C447C'],'Lincoln Braga':['#EAF3DE','#27500A'],
-  'Allan Araujo':['#FAEEDA','#633806'],'Rob Dunphy':['#FCEBEB','#791F1F'],
-  'Jamie Cooper':['#EEEDFE','#26215C'],'Roberto Carvalho':['#E1F5EE','#04342C'],
-  'Mack Bordim':['#FBEAF0','#4B1528'],'Gabriel Meira':['#FAECE7','#4A1B0C']
+/* ── REP TOTALS (all status) ── */
+const REP_TOTALS = {
+  "Rob Dunphy":    {leads:227,pipeline:3788160,inprod:563480,ticketAvg:19938},
+  "Allan Araujo":  {leads:212,pipeline:4134845,inprod:475350,ticketAvg:24040},
+  "Lincoln Braga": {leads:201,pipeline:5485096,inprod:512446,ticketAvg:30138},
+  "Anthony Neto":  {leads:181,pipeline:4740490,inprod:448170,ticketAvg:34602},
+  "Jamie Cooper":  {leads:176,pipeline:4002563,inprod:331870,ticketAvg:38486},
+  "Mack Bordim":   {leads:96, pipeline:2435839,inprod:141035,ticketAvg:31229},
+  "Sidney Cutrim": {leads:20, pipeline:597132, inprod:68260, ticketAvg:31428},
+  "Gabriel Meira": {leads:17, pipeline:302207, inprod:241757,ticketAvg:20147},
+  "Roberto Carvalho":{leads:7,pipeline:85650, inprod:9450,  ticketAvg:12236}
 };
 
-const fmt = v => v>=1e6?'$'+(v/1e6).toFixed(2)+'M':v>=1e3?'$'+Math.round(v/1e3)+'K':'$'+v;
-const convBadge = c => c>=10?'b-green':c>=5?'b-blue':c>=2?'b-amber':'b-red';
+const fmt = v => v>=1e6?'$'+(v/1e6).toFixed(2)+'M':v>=1e3?'$'+Math.round(v/1e3)+'K':'$'+(v||0);
 const initials = n => n.split(' ').map(w=>w[0]).slice(0,2).join('');
+
+/* status → badge style */
+const statusBadge = s => {
+  const closed = ["Paid & Closed","Job Completed","Final Payment","Signed Contract"];
+  const prod    = ["Scheduled","Ready Schedule","Pull Express Permit","Pull Full Permit","Pull Full/Express","Permit Progress","Need Plot Plan","Historico Review","Job in Progress"];
+  const ar      = ["Down Payment","Invoice Sent"];
+  const lost    = ["Lost","Invalid / Spam","Never Replied"];
+  const hot     = ["Hot Deal","Negotiation"];
+  if(s==='all') return 'b-gray';
+  if(closed.includes(s)) return 'b-green';
+  if(prod.includes(s))   return 'b-teal';
+  if(ar.includes(s))     return 'b-blue';
+  if(lost.includes(s))   return 'b-red';
+  if(hot.includes(s))    return 'b-amber';
+  return 'b-purple';
+};
 
 let c1i=null, c2i=null;
 
-function renderKPIs(d) {
-  const lostPct = Math.round(d.lost/d.leads*100);
-  document.getElementById('kpiGrid').innerHTML = `
-    <div class="kpi"><div class="kpi-lbl">&#128101; Leads</div><div class="kpi-val">${d.leads}</div><div class="kpi-sub">registros totais</div></div>
-    <div class="kpi"><div class="kpi-lbl">&#128176; Pipeline</div><div class="kpi-val">${fmt(d.pipeline)}</div><div class="kpi-sub">estimativas acumuladas</div></div>
-    <div class="kpi"><div class="kpi-lbl">&#10003; Fechados</div><div class="kpi-val">${d.won}</div><div class="kpi-sub"><span class="badge ${convBadge(d.conv)}">${d.conv}% conversão</span></div></div>
-    <div class="kpi"><div class="kpi-lbl">&#10007; Perdidos</div><div class="kpi-val">${d.lost}</div><div class="kpi-sub"><span class="badge b-red">${lostPct}% lost rate</span></div></div>
-    <div class="kpi"><div class="kpi-lbl">&#128295; Em produção</div><div class="kpi-val">${d.inprod>0?fmt(d.inprod):'—'}</div><div class="kpi-sub">valor em execução</div></div>
-    <div class="kpi"><div class="kpi-lbl">&#128203; Ticket médio</div><div class="kpi-val">${fmt(d.ticketAvg)}</div><div class="kpi-sub">estimativa por lead</div></div>
-    <div class="kpi"><div class="kpi-lbl">&#128184; Receita fechada</div><div class="kpi-val">${fmt(d.wonVal)}</div><div class="kpi-sub">deals ganhos</div></div>
-    <div class="kpi"><div class="kpi-lbl">&#128200; % do pipeline</div><div class="kpi-val">${(d.pipeline/16236250*100).toFixed(1)}%</div><div class="kpi-sub">do total da equipe</div></div>`;
+function resolve(st, rep) {
+  if(st==='all' && rep==='all') {
+    return {d: TOTALS_ALL, repsMap: REP_TOTALS, useStageChart: true};
+  }
+  if(st==='all' && rep!=='all') {
+    // aggregate all statuses for one rep
+    let agg = {leads:0,pipeline:0,inprod:0,sources:{},stages:{}};
+    Object.values(SD).forEach(s => {
+      const r = s.reps[rep]; if(!r) return;
+      agg.leads += r.leads; agg.pipeline += r.pipeline; agg.inprod += r.inprod;
+      Object.entries(s.sources).forEach(([k,v])=>agg.sources[k]=(agg.sources[k]||0)+v);
+      Object.entries(s.stages).forEach(([k,v])=>agg.stages[k]=(agg.stages[k]||0)+v);
+    });
+    agg.ticketAvg = agg.leads ? Math.round(agg.pipeline/agg.leads) : 0;
+    return {d: agg, repsMap: null, useStageChart: true};
+  }
+  if(st!=='all' && rep==='all') {
+    const s = SD[st]; if(!s) return null;
+    return {d: {...s}, repsMap: s.reps, useStageChart: true};
+  }
+  // both set
+  const s = SD[st]; if(!s) return null;
+  const r = s.reps[rep]; if(!r) return null;
+  const d = {leads:r.leads, pipeline:r.pipeline, inprod:r.inprod, ticketAvg:r.ticketAvg, sources:s.sources, stages:s.stages};
+  return {d, repsMap: null, useStageChart: true};
 }
 
-function renderCharts(statuses, sources) {
+function renderPills(st, rep) {
+  document.getElementById('pills').innerHTML =
+    `<span class="pill ${st!=='all'?'on':''}"><span class="pill-dot"></span>Status: ${st==='all'?'Todos':st}</span>` +
+    `<span class="pill ${rep!=='all'?'on':''}"><span class="pill-dot"></span>Vendedor: ${rep==='all'?'Todos':rep}</span>`;
+}
+
+function renderKPIs(d, totalPipe) {
+  const pipePct = totalPipe ? (d.pipeline/totalPipe*100).toFixed(1) : '100.0';
+  document.getElementById('kpiGrid').innerHTML = `
+    <div class="kpi"><div class="kpi-lbl">&#128101; Leads</div><div class="kpi-val">${(d.leads||0).toLocaleString('pt-BR')}</div><div class="kpi-sub">registros neste filtro</div></div>
+    <div class="kpi"><div class="kpi-lbl">&#128176; Pipeline</div><div class="kpi-val">${fmt(d.pipeline)}</div><div class="kpi-sub">estimativas</div></div>
+    <div class="kpi"><div class="kpi-lbl">&#128295; Em produção</div><div class="kpi-val">${d.inprod>0?fmt(d.inprod):'—'}</div><div class="kpi-sub">em execução</div></div>
+    <div class="kpi"><div class="kpi-lbl">&#128203; Ticket médio</div><div class="kpi-val">${fmt(d.ticketAvg||0)}</div><div class="kpi-sub">estimativa / lead</div></div>
+    <div class="kpi"><div class="kpi-lbl">&#128200; % do pipeline</div><div class="kpi-val">${pipePct}%</div><div class="kpi-sub">do total ($25.6M)</div></div>
+    <div class="kpi"><div class="kpi-lbl">&#128184; Valor fechado</div><div class="kpi-val">${fmt(SD["Paid & Closed"]?.pipeline||0)}</div><div class="kpi-sub">Paid &amp; Closed total</div></div>
+    <div class="kpi"><div class="kpi-lbl">&#9888; Lost pipeline</div><div class="kpi-val">${fmt(SD["Lost"]?.pipeline||0)}</div><div class="kpi-sub">oportunidades perdidas</div></div>
+    <div class="kpi"><div class="kpi-lbl">&#128640; Hot Deals</div><div class="kpi-val">${SD["Hot Deal"]?.leads||0}</div><div class="kpi-sub">${fmt(SD["Hot Deal"]?.pipeline||0)} em aberto</div></div>`;
+}
+
+function renderCharts(stages, sources) {
   if(c1i){c1i.destroy();c1i=null}
   if(c2i){c2i.destroy();c2i=null}
 
-  const sl = Object.entries(statuses).filter(([k])=>k!=='other').sort((a,b)=>b[1]-a[1]);
-  const os = statuses['other']||0; if(os>0) sl.push(['other',os]);
-  document.getElementById('statusLeg').innerHTML = sl.map(([k,v])=>`<span><span class="lsq" style="background:${STATUS_COLORS[k]||'#888'}"></span>${k} <strong>${v}</strong></span>`).join('');
-  c1i = new Chart(document.getElementById('c1'),{
-    type:'doughnut',
-    data:{labels:sl.map(([k])=>k),datasets:[{data:sl.map(([,v])=>v),backgroundColor:sl.map(([k])=>STATUS_COLORS[k]||'#888'),borderWidth:1,borderColor:'#fff'}]},
-    options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+ctx.label+': '+ctx.raw}}}}
-  });
+  const sl = Object.entries(stages).sort((a,b)=>b[1]-a[1]);
+  document.getElementById('stageLeg').innerHTML = sl.map(([k,v])=>`<span><span class="lsq" style="background:${SC[k]||'#888'}"></span>${k} <strong>${v}</strong></span>`).join('');
+  c1i = new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:sl.map(([k])=>k),datasets:[{data:sl.map(([,v])=>v),backgroundColor:sl.map(([k])=>SC[k]||'#888'),borderWidth:1,borderColor:'transparent'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+ctx.label+': '+ctx.raw}}}}});
 
-  const srcl = Object.entries(sources).filter(([k])=>k!=='other').sort((a,b)=>b[1]-a[1]);
-  const osrc = sources['other']||0; if(osrc>0) srcl.push(['other',osrc]);
-  document.getElementById('sourceLeg').innerHTML = srcl.map(([k,v])=>`<span><span class="lsq" style="background:${SOURCE_COLORS[k]||'#888'}"></span>${k} <strong>${v}</strong></span>`).join('');
-  c2i = new Chart(document.getElementById('c2'),{
-    type:'pie',
-    data:{labels:srcl.map(([k])=>k),datasets:[{data:srcl.map(([,v])=>v),backgroundColor:srcl.map(([k])=>SOURCE_COLORS[k]||'#888'),borderWidth:1,borderColor:'#fff'}]},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+ctx.label+': '+ctx.raw}}}}
-  });
+  const srcl = Object.entries(sources).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  document.getElementById('sourceLeg').innerHTML = srcl.map(([k,v])=>`<span><span class="lsq" style="background:${SRC[k]||'#888'}"></span>${k} <strong>${v}</strong></span>`).join('');
+  c2i = new Chart(document.getElementById('c2'),{type:'pie',data:{labels:srcl.map(([k])=>k),datasets:[{data:srcl.map(([,v])=>v),backgroundColor:srcl.map(([k])=>SRC[k]||'#888'),borderWidth:1,borderColor:'transparent'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+ctx.label+': '+ctx.raw}}}}});
 }
 
-function renderRankBars(sel) {
+function renderRank(st, rep, repsMap) {
+  const label = document.getElementById('rankLabel');
   const title = document.getElementById('rankTitle');
   const container = document.getElementById('rankBars');
-  const sectionLabel = document.getElementById('rankSectionLabel');
 
-  if(sel !== 'all') {
-    const r = ALL[sel];
-    sectionLabel.textContent = 'Detalhamento de stages — '+sel;
-    title.textContent = 'Distribuição por stage';
-    const stageData = Object.entries(r.statuses).filter(([k])=>k!=='other').sort((a,b)=>b[1]-a[1]);
-    const maxV = Math.max(...stageData.map(([,v])=>v));
-    container.innerHTML = stageData.map(([k,v])=>`
-      <div class="rank-row">
-        <div class="rank-name" style="font-size:11px">${k}</div>
-        <div class="bar-track"><div class="bar-fill" style="width:${Math.round(v/maxV*100)}%;background:${STATUS_COLORS[k]||'#378ADD'}"></div></div>
-        <div class="rank-val">${v} lead${v!==1?'s':''}</div>
-      </div>`).join('');
-  } else {
-    sectionLabel.textContent = 'Pipeline por vendedor';
-    title.textContent = 'Ranking de pipeline — equipe completa';
-    const sorted = Object.entries(ALL).sort((a,b)=>b[1].pipeline-a[1].pipeline);
-    const maxP = sorted[0][1].pipeline;
+  if(repsMap && rep==='all') {
+    label.textContent = st==='all' ? 'Pipeline por vendedor' : `Pipeline por vendedor — ${st}`;
+    title.textContent = 'Ranking de pipeline';
+    const sorted = Object.entries(repsMap).filter(([,r])=>r.leads>0).sort((a,b)=>b[1].pipeline-a[1].pipeline);
+    const maxP = Math.max(...sorted.map(([,r])=>r.pipeline),1);
     container.innerHTML = sorted.map(([name,r])=>`
       <div class="rank-row">
         <div class="rank-name">${name}</div>
         <div class="bar-track"><div class="bar-fill" style="width:${Math.round(r.pipeline/maxP*100)}%;background:#378ADD"></div></div>
-        <div class="rank-val">${fmt(r.pipeline)}</div>
+        <div class="rank-val">${fmt(r.pipeline)} <span style="font-size:10px;opacity:.7">(${r.leads})</span></div>
+      </div>`).join('');
+  } else {
+    // show stage breakdown
+    const resolved = resolve(st, rep);
+    if(!resolved){container.innerHTML='<div style="padding:1rem;color:var(--text-secondary);font-size:13px">Sem dados.</div>';return;}
+    const stageData = Object.entries(resolved.d.stages||{}).sort((a,b)=>b[1]-a[1]);
+    const maxV = Math.max(...stageData.map(([,v])=>v),1);
+    label.textContent = rep!=='all' ? `Stages — ${rep}${st!=='all'?' · '+st:''}` : 'Stages por funil';
+    title.textContent = 'Distribuição por stage';
+    container.innerHTML = stageData.map(([k,v])=>`
+      <div class="rank-row">
+        <div class="rank-name" style="font-size:11px">${k}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${Math.round(v/maxV*100)}%;background:${SC[k]||'#378ADD'}"></div></div>
+        <div class="rank-val">${v} lead${v!==1?'s':''}</div>
       </div>`).join('');
   }
 }
 
-function render(sel) {
-  const isAll = sel==='all';
-  const d = isAll ? TOTALS : ALL[sel];
+function render() {
+  const st  = document.getElementById('stSelect').value;
+  const rep = document.getElementById('repSelect').value;
+  const res = resolve(st, rep);
 
-  document.getElementById('dash-period').textContent = isAll
-    ? 'Todos os vendedores · 779 registros · Cape Cod, MA'
-    : sel+' · '+d.leads+' registros';
+  renderPills(st, rep);
 
-  const hdr = document.getElementById('selected-header');
-  if(!isAll) {
-    hdr.style.display = 'flex';
+  const hdr = document.getElementById('sel-header');
+  if(rep!=='all') {
+    hdr.style.display='flex';
+    const cols = AV[rep]||['#E6F1FB','#0C447C'];
     const av = document.getElementById('sel-avatar');
-    const cols = AVATAR_COLORS[sel]||['#E6F1FB','#0C447C'];
-    av.style.background = cols[0]; av.style.color = cols[1];
-    av.textContent = initials(sel);
-    document.getElementById('sel-name').textContent = sel;
-    document.getElementById('sel-sub').textContent = d.leads+' leads · '+fmt(d.pipeline)+' em pipeline';
-    document.getElementById('sel-badge').innerHTML = `<span class="badge ${convBadge(d.conv)}">${d.conv}% conversão</span>`;
-  } else {
-    hdr.style.display = 'none';
+    av.style.background=cols[0]; av.style.color=cols[1]; av.textContent=initials(rep);
+    document.getElementById('sel-name').textContent=rep;
+    const pipeDisp = res ? res.d.pipeline : 0;
+    const leadsDisp = res ? res.d.leads : 0;
+    document.getElementById('sel-sub').textContent=`${leadsDisp} leads · ${fmt(pipeDisp)} em pipeline${st!=='all'?' · status: '+st:''}`;
+    document.getElementById('sel-badge').innerHTML=`<span class="badge ${statusBadge(st)}">${st==='all'?'Todos os status':st}</span>`;
+  } else { hdr.style.display='none'; }
+
+  if(!res) {
+    document.getElementById('kpiGrid').innerHTML='<div class="empty">Nenhum dado para esta combinação.</div>';
+    if(c1i){c1i.destroy();c1i=null} if(c2i){c2i.destroy();c2i=null}
+    document.getElementById('stageLeg').innerHTML='';
+    document.getElementById('sourceLeg').innerHTML='';
+    document.getElementById('rankBars').innerHTML='';
+    document.getElementById('dash-period').textContent='Sem dados';
+    return;
   }
 
-  renderKPIs(d);
+  const stLabel  = st==='all'?'Todos os status':st;
+  const repLabel = rep==='all'?'Todos os vendedores':rep;
+  document.getElementById('dash-period').textContent=`${stLabel} · ${repLabel} · ${(res.d.leads||0).toLocaleString('pt-BR')} registros · Cape Cod, MA`;
 
-  const statuses = isAll
-    ? {Lost:236,'Estimate Sent / Follow up':145,'Appointment Scheduled':140,Reschedule:53,'Paid & Closed':34,'Hot Deal':27,Negotiation:25,other:119}
-    : d.statuses;
-  const sources = isAll
-    ? {Unknown:289,'facebook-ads':230,'google-ads':165,gmb:36,"Angi's List":18,other:41}
-    : d.sources;
-
-  renderCharts(statuses, sources);
-  renderRankBars(sel);
+  renderKPIs(res.d, 25595882);
+  renderCharts(res.d.stages||{}, res.d.sources||{});
+  renderRank(st, rep, res.repsMap);
 }
 
-document.getElementById('repSelect').addEventListener('change', e => render(e.target.value));
-render('all');
+document.getElementById('stSelect').addEventListener('change', render);
+document.getElementById('repSelect').addEventListener('change', render);
+render();
 </script>
 </body>
 </html>
